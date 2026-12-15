@@ -1,0 +1,16 @@
+[project]
+name = "basket-theo"
+version = "0.1.0"
+description = "Dashboard NBA : récupération des données (ESPN) et page statique"
+requires-python = ">=3.10"
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

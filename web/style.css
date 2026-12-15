@@ -1,0 +1,28 @@
+:root{--bg:#f5f6f8;--carte:#fff;--txt:#14181f;--muted:#5b6472;--bord:#dde1e8;--accent:#c8102e;--ok:#0a7a3b;--live:#b42318;--gagn:#e8f5ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--carte:#181d26;--txt:#eef1f6;--muted:#a3adbd;--bord:#2b3340;--accent:#ff5470;--ok:#4ade80;--live:#ff8a80;--gagn:#16301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,sans-serif}
+header,main{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding-top:16px}
+h1{margin:0;font-size:1.5rem}
+h2{font-size:1.2rem;border-bottom:3px solid var(--accent);padding-bottom:4px;margin:28px 0 12px}
+h3{font-size:1rem;margin:16px 0 8px}
+.muted{color:var(--muted);font-size:.9rem;margin:2px 0}
+#alerte{max-width:900px;margin:12px auto;padding:10px 16px;border-left:4px solid var(--live);background:var(--carte);color:var(--txt)}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.jour{font-weight:600;margin:14px 0 6px;text-transform:capitalize}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--bord)}
+th{font-size:.8rem;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.equipe{display:flex;align-items:center;gap:8px;padding:3px 0}
+.equipe img{width:24px;height:24px;object-fit:contain}
+.equipe .nom{flex:1}
+.equipe .pts{font-weight:700;font-variant-numeric:tabular-nums;min-width:2.5em;text-align:right}
+.equipe.gagnant{background:var(--gagn);border-radius:6px;font-weight:700;padding-left:4px;padding-right:4px}
+.equipe.gagnant .nom::after{content:" ✔";color:var(--ok)}
+.badge{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;border:1px solid var(--bord);color:var(--muted)}
+.badge.live{border-color:var(--live);color:var(--live);font-weight:700}
+.vide{color:var(--muted);font-style:italic;padding:8px 0}
+.serie-t{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media (min-width:640px){.grille{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grille .carte{margin:0}}
