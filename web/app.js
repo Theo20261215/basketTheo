@@ -12,6 +12,7 @@ const REFRESH_MS = 5 * 60 * 1000;
 const PERIME_MS = 6 * 3600 * 1000;
 const $ = (id) => document.getElementById(id);
 const fJour = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+const fJourCourt = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" });
 const fHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
 const fComplet = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short" });
 
@@ -56,18 +57,35 @@ function parJour(matchs, conteneur, carte) {
   }
 }
 
+const MS_JOUR = 86400e3;
+function jourDebut(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function libelleJour(d) {
+  const ecart = Math.round((jourDebut(d) - jourDebut(new Date())) / MS_JOUR);
+  if (ecart === 0) return "Aujourd'hui";
+  if (ecart === 1) return "Demain";
+  return fJourCourt.format(d);
+}
+
+/* Carte « à venir » : équipes à gauche (visiteur au-dessus, domicile dessous),
+   jour relatif + heure locale à droite. */
+function carteAvenir(m) {
+  const d = new Date(m.date);
+  const eq = (e) => el("div", { class: "eq" },
+    e.logo ? el("img", { src: e.logo, alt: "", loading: "lazy" }) : el("span", { class: "eq-vide" }),
+    el("span", {}, e.nom_court || e.nom));
+  return el("article", { class: "avenir", title: m.lieu || "" },
+    el("div", { class: "equipes" }, eq(m.exterieur), eq(m.domicile)),
+    el("div", { class: "quand" },
+      el("span", {}, libelleJour(d)),
+      el("time", { datetime: m.date }, fHeure.format(d))));
+}
+
 function tableauProchains(matchs) {
   const c = $("prochains"); c.replaceChildren();
   if (!matchs.length) return c.append(vide("Aucun match programmé dans les prochains jours."));
-  const t = el("table", {},
-    el("caption", { class: "muted", style: "text-align:left" }, "Matchs à venir (heure locale)"),
-    el("thead", {}, el("tr", {}, ...["Date", "Heure", "Match", "Lieu"].map((h) => el("th", { scope: "col" }, h)))),
-    el("tbody", {}, matchs.map((m) => el("tr", {},
-      el("td", {}, fJour.format(new Date(m.date))),
-      el("td", {}, fHeure.format(new Date(m.date))),
-      el("td", {}, `${m.exterieur.abbr} @ ${m.domicile.abbr}`),
-      el("td", {}, m.lieu || "–")))));
-  c.append(el("div", { style: "overflow-x:auto" }, t));
+  const fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  c.append(el("div", { class: "avenir-grille" }, matchs.map(carteAvenir)),
+    el("p", { class: "muted pied" }, "Heure locale" + (fuseau ? " (" + fuseau.replace("_", " ") + ")" : "")));
 }
 
 function rendreTournois(tournois) {

@@ -23,6 +23,7 @@ def _equipe(c: dict, etat: str) -> Equipe:
         abbr=t.get("abbreviation", "?"),
         logo=t.get("logo"),
         score=_score(c.get("score")) if etat != "avant" else None,
+        nom_court=t.get("shortDisplayName") or t.get("name"),
     )
 
 

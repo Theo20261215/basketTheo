@@ -11,6 +11,7 @@ class Equipe:
     abbr: str
     logo: Optional[str] = None
     score: Optional[int] = None
+    nom_court: Optional[str] = None  # ex. "Pacers"
 
 
 @dataclass

@@ -38,3 +38,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 button:focus-visible,[role=tab]:focus-visible,[role=tabpanel]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 h2{margin-top:20px}
+
+.avenir-grille{display:grid;grid-template-columns:1fr;background:var(--carte);border:1px solid var(--bord);border-radius:10px;overflow:hidden}
+@media (min-width:560px){.avenir-grille{grid-template-columns:1fr 1fr}.avenir:nth-child(odd){border-right:1px solid var(--bord)}}
+.avenir{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--bord)}
+.equipes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.eq{display:flex;align-items:center;gap:12px;font-size:1.05rem}
+.eq img,.eq-vide{width:32px;height:32px;object-fit:contain;flex:none}
+.quand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:92px;padding-left:12px;border-left:1px solid var(--bord);text-align:center}
+.quand time{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+.quand span{text-transform:capitalize}
+.pied{margin-top:10px}
