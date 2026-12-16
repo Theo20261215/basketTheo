@@ -9,21 +9,26 @@
 </head>
 <body>
 <header>
-  <h1>🏀 Dashboard NBA</h1>
-  <p id="maj" class="muted" aria-live="polite">Chargement…</p>
+  <div class="entete">
+    <h1>🏀 Dashboard NBA</h1>
+    <button id="actualiser" type="button">↻ Actualiser</button>
+  </div>
+  <p id="maj" class="muted" role="status" aria-live="polite">Chargement…</p>
 </header>
 <div id="alerte" role="alert" hidden></div>
+<nav class="onglets" role="tablist" aria-label="Sections du dashboard">
+  <button role="tab" id="tab-scores" aria-controls="panel-scores" aria-selected="true">Derniers résultats</button>
+  <button role="tab" id="tab-prochains" aria-controls="panel-prochains" aria-selected="false" tabindex="-1">Prochains matchs</button>
+  <button role="tab" id="tab-tournois" aria-controls="panel-tournois" aria-selected="false" tabindex="-1">Tournois en cours</button>
+</nav>
 <main>
-  <section aria-labelledby="t-prochains">
-    <h2 id="t-prochains">Prochains matchs</h2>
-    <div id="prochains"></div>
-  </section>
-  <section aria-labelledby="t-scores">
-    <h2 id="t-scores">Derniers scores</h2>
+  <section role="tabpanel" id="panel-scores" aria-labelledby="tab-scores" tabindex="0">
     <div id="scores"></div>
   </section>
-  <section aria-labelledby="t-tournois">
-    <h2 id="t-tournois">Tournois majeurs</h2>
+  <section role="tabpanel" id="panel-prochains" aria-labelledby="tab-prochains" tabindex="0" hidden>
+    <div id="prochains"></div>
+  </section>
+  <section role="tabpanel" id="panel-tournois" aria-labelledby="tab-tournois" tabindex="0" hidden>
     <div id="tournois"></div>
   </section>
 </main>

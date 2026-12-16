@@ -2,7 +2,7 @@ name: Publier le dashboard
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # toutes les ~15 min (GitHub peut retarder)
+    - cron: "0 6 * * *"        # tous les jours à 06:00 UTC (07h/08h en France)
   push:
     branches: [main, master]
   workflow_dispatch:          # lancement manuel depuis l'onglet Actions

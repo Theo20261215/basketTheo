@@ -9,8 +9,10 @@ export PYTHONPATH=src            # ou pip install -e .  (nécessite requests)
 python3 -m basket_theo.fetch_data   # génère web/data/data.json (--passe 3 --futur 7)
 python3 -m http.server 8000 --directory web --bind 0.0.0.0
 ```
-Ouvrir <http://localhost:8000>. Rafraîchir les données : relancer `fetch_data`
-(ex. cron `*/15 * * * *`) ; la page se recharge seule toutes les 5 min.
+Ouvrir <http://localhost:8000>. Trois onglets : derniers résultats, prochains matchs, tournois en cours. Le bouton « Actualiser »
+recharge `data.json` ; la page le refait seule toutes les 5 min.
+Les données elles-mêmes sont régénérées en relançant `fetch_data` (en ligne : tous les jours
+à 06:00 UTC par GitHub Actions, voir `.github/workflows/publier.yml`).
 
 Tests : `PYTHONPATH=src pytest` (pytest requis).
 

@@ -4,11 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## État du dépôt
 
-Le dépôt ne contient pour l'instant que `SPEC.md` (spécification en français) — **aucun code, aucun
-`pyproject.toml`, aucun test**. Il n'y a donc pas encore de commandes de build/lint/test : les
-créer en suivant l'arborescence et les étapes de `SPEC.md` (§5 et §6), puis mettre ce fichier à jour.
-`SPEC.md` fait foi pour le périmètre ; ne pas élargir (APK, comptes, notifications, autres
-compétitions que la NBA sont hors périmètre, §8).
+Implémenté : `src/basket_theo/` (source ESPN, mappers, `fetch_data`), `web/` (page à 3 onglets),
+`tests/test_mappers.py`, workflow `.github/workflows/publier.yml` (cron quotidien → GitHub Pages).
+`SPEC.md` fait foi pour le périmètre (APK, comptes, notifications, autres compétitions hors
+périmètre). Écart assumé avec la spec : seule la source **ESPN** est utilisée (`cdn.nba.com` répond
+403, ne pas le contourner en imitant un navigateur).
+
+Commandes (pas de venv ni pytest installés sur la machine de dev) :
+```bash
+export PYTHONPATH=src
+python3 -m basket_theo.fetch_data            # génère web/data/data.json
+python3 -m http.server 8000 --directory web  # http://localhost:8000
+python3 -m pytest                            # si pytest est dispo
+```
+Remote : `git@github.com:Theo20261215/basketTheo.git`, branche `main` (Pages n'autorise le
+déploiement que depuis la branche par défaut).
 
 `basketTheo/` est un sous-dossier du monorepo `trinity/` mais **n'a aucun rapport** avec lui : le
 `CLAUDE.md` parent (Spring Boot / React, ENSIMAG) ne s'applique pas ici.

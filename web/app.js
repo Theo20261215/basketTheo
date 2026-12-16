@@ -73,7 +73,7 @@ function tableauProchains(matchs) {
 function rendreTournois(tournois) {
   const c = $("tournois"); c.replaceChildren();
   for (const t of tournois) {
-    c.append(el("h3", {}, t.titre));
+    c.append(el("h2", {}, t.titre));
     const n = t.series.length + t.matchs.length;
     if (!n) {
       const msg = { playoffs: "Aucune série de playoffs en cours (hors période des playoffs).",
@@ -113,14 +113,43 @@ function rendre(d) {
 function alerte(txt) { const a = $("alerte"); a.hidden = !txt; a.textContent = txt || ""; }
 
 let dernier = null;
-async function maj() {
+async function maj(manuel = false) {
+  const b = $("actualiser");
+  b.disabled = true; b.classList.add("charge");
   try {
     dernier = await Donnees.charger();
     rendre(dernier);
+    if (manuel) $("maj").textContent += " · actualisé à " + fHeure.format(new Date());
   } catch (e) {
     if (dernier) alerte("Rafraîchissement impossible, données précédentes affichées (" + e.message + ").");
     else { $("maj").textContent = "Erreur de chargement."; alerte("Impossible de charger data.json (" + e.message + "). Lancez d'abord : python -m basket_theo.fetch_data"); }
+  } finally {
+    b.disabled = false; b.classList.remove("charge");
   }
 }
+
+/* Onglets accessibles (flèches, Début/Fin) ; l'onglet est mémorisé dans l'URL. */
+const ONGLETS = ["scores", "prochains", "tournois"];
+function choisir(nom, focus = false) {
+  if (!ONGLETS.includes(nom)) nom = ONGLETS[0];
+  for (const n of ONGLETS) {
+    const t = $("tab-" + n), actif = n === nom;
+    t.setAttribute("aria-selected", actif);
+    t.tabIndex = actif ? 0 : -1;
+    $("panel-" + n).hidden = !actif;
+    if (actif && focus) t.focus();
+  }
+  history.replaceState(null, "", "#" + nom);
+}
+for (const n of ONGLETS) {
+  $("tab-" + n).addEventListener("click", () => choisir(n));
+  $("tab-" + n).addEventListener("keydown", (e) => {
+    const i = ONGLETS.indexOf(n);
+    const cible = { ArrowRight: (i + 1) % 3, ArrowLeft: (i + 2) % 3, Home: 0, End: 2 }[e.key];
+    if (cible !== undefined) { e.preventDefault(); choisir(ONGLETS[cible], true); }
+  });
+}
+$("actualiser").addEventListener("click", () => maj(true));
+choisir(location.hash.slice(1));
 maj();
 setInterval(maj, REFRESH_MS);
